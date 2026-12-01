@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CabShare India — Verified +91 Cab Pooling Calendar</title>
+  <meta name="description" content="Book or host shared cab slots with OTP-verified Indian (+91) commuters on an intuitive calendar gallery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="CabShare India Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17h14v-5l-2-5H7L5 12v5z" />
+            <circle cx="7.5" cy="17.5" r="1.5" />
+            <circle cx="16.5" cy="17.5" r="1.5" />
+            <path d="M5 12h14" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">CabShare</span>
+          <span class="brand-tag">+91 Verified</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <button id="hostingInfoBtn" class="btn btn-ghost btn-sm" type="button" title="Mode & GitHub Pages Hosting Guide">
+          <span id="modeDot" class="status-dot demo"></span>
+          <span id="modeLabel">Demo Mode</span>
+        </button>
+
+        <button id="authStatusBtn" class="btn btn-outline btn-sm" type="button">
+          <span class="auth-dot"></span>
+          <span id="authBtnText">Verify +91 Phone</span>
+        </button>
+
+        <button id="openUploadBtn" class="btn btn-primary btn-sm" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          Upload Cab Slot
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Hero & Quick Guide -->
+  <section id="top" class="hero-strip">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-pill">
+          <span class="shield-icon" aria-hidden="true">✓</span>
+          Anti-Spam Protected · One Account per +91 Number
+        </div>
+        <h1>Share Cabs Effortlessly.<br />Pick a Date, Time &amp; Ride.</h1>
+        <p class="hero-sub">
+          Browse available cab-sharing slots in the interactive calendar below, or upload your own departure slot for others to join. Every rider verifies via <strong>+91 Indian Mobile OTP</strong> to prevent duplicate or fake bookings.
+        </p>
+        <div class="hero-cta-row">
+          <button id="heroUploadBtn" class="btn btn-primary" type="button">
+            + Upload a Cab Slot
+          </button>
+          <a href="#calendarGallery" class="btn btn-secondary">
+            Browse Calendar Slots
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-steps-card" aria-label="How it works">
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <div>
+            <strong>Verify +91 Number</strong>
+            <p>Quick 6-digit OTP prevents duplicate &amp; spam entries.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Explore Calendar Gallery</strong>
+            <p>Clear month, date &amp; time slots with live seat availability.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Join or Upload Slot</strong>
+            <p>Reserve a seat or publish your route to split cab fares.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Calendar & Gallery Section -->
+  <main id="calendarGallery" class="container main-content">
+    <!-- Filter & View Toolbar -->
+    <section class="toolbar-card" aria-label="Filter cab slots">
+      <div class="toolbar-top">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search pickup, drop, city, or host name (e.g. Airport, Bengaluru, Metro)..." />
+        </div>
+
+        <div class="filter-controls">
+          <select id="timeOfDayFilter" aria-label="Filter by time of day">
+            <option value="all">All Times of Day</option>
+            <option value="morning">Morning (5 AM – 12 PM)</option>
+            <option value="afternoon">Afternoon (12 PM – 5 PM)</option>
+            <option value="evening">Evening (5 PM – 10 PM)</option>
+            <option value="night">Night (10 PM – 5 AM)</option>
+          </select>
+
+          <label class="toggle-chip">
+            <input id="onlyOpenCheckbox" type="checkbox" />
+            <span>Open Seats Only</span>
+          </label>
+
+          <label class="toggle-chip">
+            <input id="myRidesCheckbox" type="checkbox" />
+            <span>My Rides</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="toolbar-bottom">
+        <div class="month-nav">
+          <button id="prevMonthBtn" class="icon-btn" type="button" aria-label="Previous month">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <div class="month-title-wrap">
+            <h2 id="currentMonthLabel" class="month-title">December 2026</h2>
+            <span id="monthSummaryBadge" class="month-summary-badge">0 slots this month</span>
+          </div>
+          <button id="nextMonthBtn" class="icon-btn" type="button" aria-label="Next month">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+          <button id="todayBtn" class="btn btn-ghost btn-xs" type="button">Today</button>
+        </div>
+
+        <div class="view-switcher" role="tablist" aria-label="Gallery view mode">
+          <button class="view-tab active" data-view="calendar" role="tab" aria-selected="true" type="button">
+            Calendar View
+          </button>
+          <button class="view-tab" data-view="gallery" role="tab" aria-selected="false" type="button">
+            All Month Cards
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calendar Split View (Calendar Grid + Selected Date Cab Gallery) -->
+    <section id="calendarViewContainer" class="calendar-workspace">
+      <!-- Left: Month Calendar Grid -->
+      <div class="calendar-panel">
+        <div class="calendar-legend">
+          <span><i class="legend-dot available"></i> Available Slots</span>
+          <span><i class="legend-dot almost"></i> Almost Full</span>
+          <span><i class="legend-dot full"></i> Full</span>
+          <span><i class="legend-dot mine"></i> Hosted / Joined</span>
+        </div>
+
+        <div class="weekdays-row" aria-hidden="true">
+          <div>SUN</div>
+          <div>MON</div>
+          <div>TUE</div>
+          <div>WED</div>
+          <div>THU</div>
+          <div>FRI</div>
+          <div>SAT</div>
+        </div>
+
+        <div id="calendarGrid" class="calendar-grid" role="grid" aria-label="Cab share monthly calendar">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Right: Selected Day Cab Slots Gallery -->
+      <aside class="day-gallery-panel" aria-label="Selected date cab slots">
+        <div class="day-gallery-header">
+          <div>
+            <span class="day-gallery-kicker">SELECTED DATE GALLERY</span>
+            <h3 id="selectedDateHeading" class="day-gallery-title">Tuesday, 1 Dec 2026</h3>
+            <p id="selectedDateMeta" class="day-gallery-meta">0 cab slots listed</p>
+          </div>
+          <button id="addSlotForDateBtn" class="btn btn-primary btn-xs" type="button">
+            + Add on This Date
+          </button>
+        </div>
+
+        <div id="daySlotsList" class="day-slots-list">
+          <!-- Populated by JS -->
+        </div>
+      </aside>
+    </section>
+
+    <!-- Full Month Card Gallery View (Alternate View) -->
+    <section id="monthGalleryContainer" class="month-gallery-container hidden" aria-label="All cab slots for the month">
+      <div id="monthCardsGrid" class="month-cards-grid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>CabShare India</strong> · Static-ready for free GitHub Pages hosting · Verified +91 OTP Cab Pooling
+      </p>
+      <div class="footer-links">
+        <button id="footerHostingBtn" class="link-btn" type="button">GitHub Pages &amp; Live OTP Setup</button>
+        <button id="resetDemoBtn" class="link-btn" type="button">Reset Sample Data</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal 1: Indian +91 OTP Verification Modal -->
+  <div id="otpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="otpModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">ANTI-REDUNDANCY VERIFICATION</span>
+          <h3 id="otpModalTitle">Verify Your Indian Mobile (+91)</h3>
+        </div>
+        <button class="modal-close" data-close-modal="otpModal" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="otpStepPhone">
+          <p class="modal-desc">
+            Enter your 10-digit Indian mobile number. One verified number can hold only one seat per cab slot and cannot publish duplicate overlapping rides.
+          </p>
+
+          <div class="form-group">
+            <label for="riderNameInput">Your Full Name <span class="req">*</span></label>
+            <input id="riderNameInput" type="text" maxlength="40" placeholder="e.g. Aarav Sharma" autocomplete="name" />
+          </div>
+
+          <div class="form-group">
+            <label for="phoneInput">Indian Mobile Number <span class="req">*</span></label>
+            <div class="phone-input-wrap">
+              <span class="country-prefix">🇮🇳 +91</span>
+              <input id="phoneInput" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" autocomplete="tel-national" />
+            </div>
+            <small class="field-hint">Must be 10 digits starting with 6, 7, 8, or 9.</small>
+          </div>
+
+          <div id="otpPhoneError" class="alert alert-error hidden"></div>
+
+          <div id="firebaseRecaptchaContainer"></div>
+
+          <button id="sendOtpBtn" class="btn btn-primary btn-block" type="button">
+            Generate &amp; Send OTP
+          </button>
+        </div>
+
+        <div id="otpStepCode" class="hidden">
+          <p class="modal-desc">
+            Enter the 6-digit OTP sent to <strong id="otpTargetPhoneDisplay">+91 98765 43210</strong>.
+            <button id="changePhoneBtn" class="link-btn inline-link" type="button">Change number</button>
+          </p>
+
+          <div class="otp-digits-row" id="otpDigitsContainer" aria-label="6-digit OTP input">
+            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 1" />
+            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 2" />
+            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 3" />
+            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 4" />
+            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 5" />
+            <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 6" />
+          </div>
+
+          <div class="otp-timer-row">
+            <span id="otpExpiryText">Expires in 02:00</span>
+            <button id="resendOtpBtn" class="link-btn" type="button" disabled>Resend OTP (30s)</button>
+          </div>
+
+          <div id="otpCodeError" class="alert alert-error hidden"></div>
+
+          <button id="verifyOtpBtn" class="btn btn-primary btn-block" type="button">
+            Verify &amp; Continue
+          </button>
+        </div>
+
+        <div id="otpVerifiedSummary" class="hidden">
+          <div class="verified-profile-box">
+            <div class="verified-badge-lg">✓ +91 OTP Verified</div>
+            <h4 id="verifiedNameDisplay">Rider Name</h4>
+            <p id="verifiedPhoneDisplay" class="mono">+91 98765 43210</p>
+            <p class="modal-desc">Your session is active and protected against duplicate bookings.</p>
+          </div>
+          <button id="logoutPhoneBtn" class="btn btn-outline btn-block" type="button">
+            Switch / Sign Out Number
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Upload Cab Slot Modal -->
+  <div id="uploadModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">HOST A CAB SHARE</span>
+          <h3 id="uploadModalTitle">Upload a Cab Slot</h3>
+        </div>
+        <button class="modal-close" data-close-modal="uploadModal" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="uploadSlotForm" class="modal-body" novalidate>
+        <div id="uploadVerifyBanner" class="verify-banner hidden">
+          <div>
+            <strong>+91 Verification Required</strong>
+            <p>Verify your Indian phone number before publishing a cab slot.</p>
+          </div>
+          <button id="uploadInlineVerifyBtn" class="btn btn-primary btn-xs" type="button">Verify Now</button>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="slotPickup">Pickup Point <span class="req">*</span></label>
+            <input id="slotPickup" type="text" required maxlength="70" placeholder="e.g. Indiranagar Metro" />
+            <div class="quick-chips" data-target="slotPickup">
+              <button type="button" class="chip-btn" data-val="Kempegowda Airport (BLR)">BLR Airport</button>
+              <button type="button" class="chip-btn" data-val="IGI Airport T3 (DEL)">DEL T3</button>
+              <button type="button" class="chip-btn" data-val="CSMT Railway Station">CSMT Station</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="slotDrop">Drop Destination <span class="req">*</span></label>
+            <input id="slotDrop" type="text" required maxlength="70" placeholder="e.g. Electronic City Phase 1" />
+            <div class="quick-chips" data-target="slotDrop">
+              <button type="button" class="chip-btn" data-val="Whitefield ITPL">Whitefield</button>
+              <button type="button" class="chip-btn" data-val="Cyber City Gurugram">Cyber City</button>
+              <button type="button" class="chip-btn" data-val="Bandra Kurla Complex">BKC Mumbai</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="slotDate">Departure Date <span class="req">*</span></label>
+            <input id="slotDate" type="date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="slotTime">Departure Time <span class="req">*</span></label>
+            <input id="slotTime" type="time" required />
+          </div>
+
+          <div class="form-group">
+            <label for="slotSeats">Shareable Seats <span class="req">*</span></label>
+            <select id="slotSeats" required>
+              <option value="1">1 seat available</option>
+              <option value="2" selected>2 seats available</option>
+              <option value="3">3 seats available</option>
+              <option value="4">4 seats available</option>
+              <option value="5">5 seats available</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="slotVehicle">Cab / Vehicle Type</label>
+            <select id="slotVehicle">
+              <option value="Sedan (Dzire / Etios)">Sedan (Dzire / Etios)</option>
+              <option value="Hatchback (WagonR / Swift)">Hatchback (WagonR / Swift)</option>
+              <option value="SUV (Innova / Ertiga)">SUV (Innova / Ertiga)</option>
+              <option value="Airport BluSmart / EV">Airport EV / BluSmart</option>
+              <option value="Book Together (Uber/Ola)">Book Together (Uber / Ola)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="slotFare">Est. Share per Person (₹) <span class="req">*</span></label>
+            <div class="currency-wrap">
+              <span>₹</span>
+              <input id="slotFare" type="number" min="20" max="15000" step="10" required placeholder="250" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="slotNotes">Pickup Landmark &amp; Notes (Optional)</label>
+          <textarea id="slotNotes" rows="2" maxlength="160" placeholder="e.g. Waiting near Gate 2, space for 1 medium trolley bag each."></textarea>
+        </div>
+
+        <div id="uploadFormError" class="alert alert-error hidden"></div>
+
+        <div class="modal-footer-actions">
+          <button class="btn btn-ghost" data-close-modal="uploadModal" type="button">Cancel</button>
+          <button id="publishSlotBtn" class="btn btn-primary" type="submit">
+            Publish Cab Slot
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Slot Detail & Join Modal -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker" id="detailSlotDateBadge">01 DEC 2026 · 08:30 AM</span>
+          <h3 id="detailModalTitle">Route Details</h3>
+        </div>
+        <button class="modal-close" data-close-modal="detailModal" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="detailModalBody" class="modal-body">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: GitHub Pages & Live Firebase Setup Modal -->
+  <div id="hostingModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="hostingModalTitle">
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">FREE GITHUB PAGES HOSTING</span>
+          <h3 id="hostingModalTitle">Deploy &amp; Optional Live SMS OTP</h3>
+        </div>
+        <button class="modal-close" data-close-modal="hostingModal" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body hosting-guide">
+        <div class="alert alert-info">
+          <strong>Current Mode:</strong> <span id="hostingModeDesc">Local Demo Mode (works immediately with simulated +91 SMS inbox and browser storage).</span>
+        </div>
+
+        <h4>1. Host for Free on GitHub Pages</h4>
+        <ol class="guide-list">
+          <li>Create a public GitHub repository and push all files in this folder (no build step required!).</li>
+          <li>Go to <strong>Settings → Pages</strong> in your GitHub repository.</li>
+          <li>Under <strong>Source</strong>, pick <strong>Deploy from a branch</strong> → <code>main</code> → <code>/ (root)</code> and click Save.</li>
+          <li>Your cab-sharing site goes live free at <code>https://&lt;username&gt;.github.io/&lt;repo&gt;/</code>.</li>
+        </ol>
+
+        <h4>2. Enable Real Multi-User +91 SMS OTP (Optional, Free Tier)</h4>
+        <p class="modal-desc">
+          Because GitHub Pages is static hosting, cross-device slot syncing and real SMS delivery need a client-safe BaaS like <strong>Firebase Spark (Free)</strong>:
+        </p>
+        <ol class="guide-list">
+          <li>Create a free project at <code>console.firebase.google.com</code>.</li>
+          <li>Enable <strong>Authentication → Phone</strong> and <strong>Cloud Firestore</strong>, and add your <code>*.github.io</code> domain under Authorized Domains.</li>
+          <li>Paste your Firebase web config into <code>js/config.js</code> and set <code>USE_FIREBASE: true</code>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Virtual SMS Toast (for Demo Mode OTP testing) -->
+  <div id="virtualSmsToast" class="sms-toast hidden" role="status" aria-live="polite">
+    <div class="sms-toast-header">
+      <span class="sms-sender">📱 SMS · VM-CABSHR</span>
+      <button id="closeSmsToastBtn" type="button" aria-label="Dismiss SMS">&times;</button>
+    </div>
+    <p id="smsToastMessage" class="sms-toast-body"></p>
+    <div class="sms-toast-actions">
+      <button id="autofillOtpBtn" class="btn btn-primary btn-xs" type="button">Autofill OTP</button>
+    </div>
+  </div>
+
+  <!-- General Notification Toast -->
+  <div id="appToast" class="app-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Optional: Uncomment these 3 Firebase compat scripts when setting USE_FIREBASE: true in js/config.js -->
+  <!--
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+  -->
+
+  <script src="js/config.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/otpAuth.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/calendarView.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
